@@ -2,67 +2,94 @@ Welcome to the react-arena wiki! Here are the rough specs below.
 
 ***
 
-# Character Sheet Generator
+# Data Model
 
-Character sheet generator generates a character sheet with random values per ability.
+## User
 
-## Character spec
+### Properties
 
-### Abilities
+- uid (string (timestamp as uniseconds))
+- displayName (string)
+- photoURL (string)
+- characters ({char1, char2,...})
 
-- strength
-- agility
-- charisma
-- dexterity
-- wisdom
-- intelligence
+## Character
 
-### Spec
+### Properties
 
-#### Data structure
+- uid (string (timestamp as uniseconds))
+- name (string)
+- abilities ({defense (int), attack (int)})
 
-- Character is an object
-    - Each ability is a key as an integer
-    - Has a name key
+## Battle
 
-```js
-let character = {
-    agility: 0
+### Properties
+
+- uid (string (timestamp as uniseconds))
+- battleCharacters ([battleCharacter1,...])
+- winner (battleCharacter)
+- startedAt (timestamp as uniseconds)
+- endedAt (timestamp as uniseconds)
+- logs ([(string),...]) // Every action that happens during the battle as a string
+
+## Battle Character
+
+### Properties
+
+- characterId (string) // References the character uid
+- userId (string) // References the user uid
+- life (int) // Equal and full at the beginning of each battle
+
+## Example State
+
+```json
+{
+    "users": {
+        "sdafsw13fe3qr3fs": {
+            "displayName": "Mighty Joe",
+            "photoURL": "https://dfsfwfqrfew/coolguy.jpg",
+            "characters": {
+                "fwefg2t3qfs": {
+                    "name": "bludgener",
+                    "abilities": {
+                        "defense": 3,
+                        "attack": 30
+                    }
+                },
+                "fwefg2tdsad": {
+                    "name": "the wall",
+                    "abilities": {
+                        "defense": 35,
+                        "attack": 4
+                    }
+                }
+            }
+        }
+    },
+    "battles": {
+        "2315363475": {
+            "characters": [
+                {
+                    "userId": "sdafsw13fe3qr3fs",
+                    "characterId": "fwefg2t3qfs"
+                },
+                {
+                    "userId": "sdafsw13fe3qr3fs",
+                    "characterId": "fwefg2tdsad"
+                }
+            ],
+            "winner": {
+                "userId": "sdafsw13fe3qr3fs",
+                "characterId": "fwefg2tdsad"
+            },
+            "startedAt": 2143555587,
+            "endedAt": 3251265252,
+            "logs": [
+                "bludgener glances a blow off of the wall",
+                "the wall strikes bludgener",
+                "bludgener is cleft in twain"
+            ]
+        }
+    }
 }
 ```
-
-#### Functionality
-
-- You can name your character
-- Ability values are randomly generated at the start
-- Abilities can not be less than 10 or greater than 20
-- You 12 additional points to disperse between abilities
-- You can add points to an ability
-  - Points are subtracted from the additional points
-- You can remove points from an ability
-  - Points are added to the additional points
-
-## Web Features
-
-- Characters will
-  - battle each other
-    - with items
-    - with magic
-  - heal each other
-  - have inventory
-  - trade
-- Reroll Generate Points
-- Save/Load Character
-- List Saved Characters
-
-### Functionality
-
-- Has a home page
-  - List Characters
-    - Edit Character
-      - Editing Name
-  - Allows to go to character generation page
-- Character generation page
-  - Generates Character
-  - Regenerate until you're satified
-  - Save Character
